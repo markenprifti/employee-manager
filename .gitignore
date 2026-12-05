@@ -1,0 +1,15 @@
+# Dependencies and build output
+node_modules/
+target/
+dist/
+.angular/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
