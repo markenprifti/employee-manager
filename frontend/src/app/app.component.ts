@@ -16,7 +16,7 @@ export class AppComponent implements OnInit {
   public editEmployee: Employee | undefined;
   public deleteEmployee: Employee | undefined;
 
-  constructor(private employees: EmployeeserviceService) {}
+  constructor(private employees: EmployeeserviceService) { }
 
   ngOnInit(): void {
     this.getEmployees();
@@ -75,7 +75,7 @@ export class AppComponent implements OnInit {
 
   public searchEmployees(key: string): void {
     const term = key.trim().toLowerCase();
-    if(!term) {
+    if (!term) {
       this.employeeList = this.allEmployees;
       return;
     }
@@ -87,25 +87,12 @@ export class AppComponent implements OnInit {
     );
   }
 
-  public onOpenModal(employee: any, mode: string): void {
-    const container = document.getElementById('main-container');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.style.display = 'none';
-    button.setAttribute('data-toggle', 'modal');
-    if (mode === 'add') {
-      button.setAttribute('data-target', '#addEmployeeModal');
-    }
+  public onOpenModal(employee: Employee, mode: string): void {
     if (mode === 'edit') {
       this.editEmployee = employee;
-      button.setAttribute('data-target', '#updateEmployeeModal');
     }
     if (mode === 'delete') {
       this.deleteEmployee = employee;
-      button.setAttribute('data-target', '#deleteEmployeeModal');
     }
-
-    container?.appendChild(button);
-    button.click();
   }
 }
