@@ -7,7 +7,8 @@
   <div class="collapse navbar-collapse" id="navbarColor02">
     <ul class="navbar-nav mr-auto">
       <li class="nav-item active">
-        <a class="nav-link" data-toggle="modal" data-target="#addEmployeeModal">Add Employee <span class="sr-only">(current)</span></a>
+        <a class="nav-link" role="button" data-toggle="modal" data-target="#addEmployeeModal">Add Employee <span
+            class="sr-only">(current)</span></a>
       </li>
     </ul>
     <form class="form-inline my-2 my-lg-0">
@@ -22,7 +23,7 @@
       <div class="card m-b-30">
         <div class="card-body row">
           <div class="col-6">
-            <a href=""><img src="{{employee?.imageUrl}}" alt="" class="img-fluid rounded-circle w-60"></a>
+            <img src="{{employee?.imageUrl}}" alt="" class="img-fluid rounded-circle w-60">
           </div>
           <div class="col-6 card-title align-self-center mb-0">
             <h5>{{employee?.name}}</h5>
@@ -30,16 +31,15 @@
           </div>
         </div>
         <ul class="list-group list-group-flush">
-          <li class="list-group-item"><i class="fa fa-envelope float-right"></i>Email : {{employee?.email}}<a
-              href="#"></a></li>
+          <li class="list-group-item"><i class="fa fa-envelope float-right"></i>Email : {{employee?.email}}</li>
           <li class="list-group-item"><i class="fa fa-phone float-right"></i>Phone : {{employee?.phone}}</li>
         </ul>
         <div class="card-body">
           <div class="float-right btn-group btn-group-sm">
-            <a (click)="onOpenModal(employee, 'edit')" href="#" class="btn btn-primary" data-toggle="modal"
-              data-target="#updateEmployeeModal" title="Edit"><i class="fa fa-pencil"></i></a>
-            <a (click)="onOpenModal(employee, 'delete')" href="#" class="btn btn-secondary" data-toggle="modal"
-              data-target="#deleteEmployeeModal" title="Delete"><i class="fa fa-times"></i></a>
+            <button type="button" (click)="onOpenModal(employee, 'edit')" class="btn btn-primary" data-toggle="modal"
+              data-target="#updateEmployeeModal" title="Edit"><i class="fa fa-pencil"></i></button>
+            <button type="button" (click)="onOpenModal(employee, 'delete')" class="btn btn-secondary"
+              data-toggle="modal" data-target="#deleteEmployeeModal" title="Delete"><i class="fa fa-times"></i></button>
           </div>
         </div>
       </div>
