@@ -23,54 +23,42 @@ export class AppComponent implements OnInit {
   }
 
   public getEmployees(): void {
-    this.employees.getEmployees().subscribe(
-      (response: Employee[]) => {
+    this.employees.getEmployees().subscribe({
+      next: (response: Employee[]) => {
         this.employeeList = response;
         this.allEmployees = response;
       },
-      (error: HttpErrorResponse) => {
-        alert(error.message);
-      }
-    );
+      error: (error: HttpErrorResponse) => alert(error.message),
+    });
   }
 
   public onAddEmployee(addForm: NgForm): void {
     document.getElementById('add-employee-form')?.click();
-    this.employees.addEmployees(addForm.value).subscribe(
-      (response: Employee) => {
-        console.log(response);
+    this.employees.addEmployees(addForm.value).subscribe({
+      next: () => {
         this.getEmployees();
         addForm.reset();
       },
-      (error: HttpErrorResponse) => {
+      error: (error: HttpErrorResponse) => {
         alert(error.message);
         addForm.reset();
-      }
-    );
+      },
+    });
   }
 
+
   public onUpdateEmployee(employee: Employee): void {
-    this.employees.updateEmployees(employee).subscribe(
-      (response: Employee) => {
-        console.log(response);
-        this.getEmployees();
-      },
-      (error: HttpErrorResponse) => {
-        alert(error.message);
-      }
-    );
+    this.employees.updateEmployees(employee).subscribe({
+      next: () => this.getEmployees(),
+      error: (error: HttpErrorResponse) => alert(error.message),
+    });
   }
 
   public onDeleteEmployee(employeeId: number): void {
-    this.employees.deleteEmployees(employeeId).subscribe(
-      (response: void) => {
-        console.log(response);
-        this.getEmployees();
-      },
-      (error: HttpErrorResponse) => {
-        alert(error.message);
-      }
-    );
+    this.employees.deleteEmployees(employeeId).subscribe({
+      next: () => this.getEmployees(),
+      error: (error: HttpErrorResponse) => alert(error.message),
+    });
   }
 
   public searchEmployees(key: string): void {
