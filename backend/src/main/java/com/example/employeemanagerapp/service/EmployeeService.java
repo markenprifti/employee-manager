@@ -30,6 +30,10 @@ public class EmployeeService {
     }
 
     public Employee update(Employee pModel) {
+        Long id = pModel.getId();
+        if (id == null || !this.repository.existsById(id)) {
+            throw new UserNotFoundException("Employee with id " + id + " not found");
+        }
         return this.repository.save(pModel);
     }
 
