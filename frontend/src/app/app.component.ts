@@ -10,6 +10,7 @@ import { NgForm } from '@angular/forms';
   styleUrls: ['./app.component.css'],
 })
 export class AppComponent implements OnInit {
+  private allEmployees: Employee[] = [];
   employeeList: Employee[] | undefined;
 
   public editEmployee: Employee | undefined;
@@ -25,6 +26,7 @@ export class AppComponent implements OnInit {
     this.employees.getEmployees().subscribe(
       (response: Employee[]) => {
         this.employeeList = response;
+        this.allEmployees = response;
       },
       (error: HttpErrorResponse) => {
         alert(error.message);
@@ -72,21 +74,17 @@ export class AppComponent implements OnInit {
   }
 
   public searchEmployees(key: string): void {
-    const results: Employee[] = [];
-    for( const employeee of this.employeeList!){
-      if (
-        employeee.name.toLowerCase().indexOf(key.toLowerCase()) !== -1 ||
-        employeee.email.toLowerCase().indexOf(key.toLowerCase()) !== -1 ||
-        employeee.phone.toLowerCase().indexOf(key.toLowerCase()) !== -1 ||
-        employeee.jobTitle.toLowerCase().indexOf(key.toLowerCase()) !== -1
-      ) {
-        results.push(employeee);
-      }
+    const term = key.trim().toLowerCase();
+    if(!term) {
+      this.employeeList = this.allEmployees;
+      return;
     }
-    this.employeeList = results;
-    if(results.length === 0 || !key) {
-      this.getEmployees();
-    }
+    this.employeeList = this.allEmployees.filter(employee =>
+      employee.name.toLowerCase().includes(term) ||
+      employee.email.toLowerCase().includes(term) ||
+      employee.phone.toLowerCase().includes(term) ||
+      employee.jobTitle.toLowerCase().includes(term)
+    );
   }
 
   public onOpenModal(employee: any, mode: string): void {
